@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Cardápio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='../static/style.css') }}">
+   
+
+    <!-- Vincula o arquivo CSS externo da pasta static -->
+
+</head>
+<body>
+    <div class="container">
+        <h1>Cardápio do Dia</h1>
+        <ul>
+            {% for prato in pratos %}
+                <li>{{ prato }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
+
+

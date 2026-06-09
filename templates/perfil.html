@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil do Usuário</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Formulário para inserir dados -->
+        <div class="card">
+            <h2>Atualizar Informações</h2>
+            <form action="/perfil" method="POST">
+                <div class="campo">
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" name="nome" value="{{ perfil['nome'] }}" required>
+                </div>
+                
+                <div class="campo">
+                    <label for="idade">Idade:</label>
+                    <input type="number" id="idade" name="idade" value="{{ perfil['idade'] }}" required>
+                </div>
+                
+                <div class="campo">
+                    <label for="cidade">Cidade:</label>
+                    <input type="text" id="cidade" name="cidade" value="{{ perfil['cidade'] }}" required>
+                </div>
+                
+                <div class="campo">
+                    <label for="profissao">Profissão:</label>
+                    <input type="text" id="profissao" name="profissao" value="{{ perfil['profissao'] }}" required>
+                </div>
+                
+                <button type="submit">Salvar Perfil</button>
+            </form>
+        </div>
+
+        <!-- Card que exibe o resultado do perfil -->
+        <div class="card resultado">
+            <h1>Perfil do Usuário</h1>
+            <p><strong>Nome:</strong> {{ perfil['nome'] }}</p>
+            <p><strong>Idade:</strong> {{ perfil['idade'] }} anos</p>
+            <p><strong>Cidade:</strong> {{ perfil['cidade'] }}</p>
+            <p><strong>Profissão:</strong> {{ perfil['profissao'] }}</p>
+        </div>
+    </div>
+</body>
+</html>

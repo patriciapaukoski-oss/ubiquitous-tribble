@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Minha Loja</title>
+    <!-- Vincula o arquivo CSS externo que está na pasta static -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/produto.css') }}">
+</head>
+<body>
+    <h1>Catálogo de Produtos</h1>
+    <ul>
+        {% for p in produtos %}
+            {% if p.estoque > 0 %}
+                <li class="produto-disponivel">{{ p.nome }} - Em estoque: {{ p.estoque }}</li>
+            {% else %}
+                <li class="produto-esgotado">{{ p.nome }} - Esgotado</li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</body>
+</html>
+
